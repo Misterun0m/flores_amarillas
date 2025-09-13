@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Girasol Amarillo</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fef9e7;
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden; /* Para que no aparezca scroll al caer corazones */
+    }
+    svg {
+      width: 300px;
+      height: 300px;
+      z-index: 1;
+    }
+    .petal {
+      fill: #ffeb3b;
+      stroke: #fbc02d;
+      stroke-width: 2;
+    }
+    .core {
+      fill: #5d4037;
+    }
+    .stem {
+      stroke: #388e3c;
+      stroke-width: 8;
+      fill: none;
+    }
+    .leaf {
+      fill: #4caf50;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #333;
+      text-align: center;
+      z-index: 1;
+    }
+    .music-btn {
+      margin-top: 15px;
+      padding: 12px 25px;
+      background: #ffeb3b;
+      border: none;
+      border-radius: 20px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 3px 3px 7px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, background 0.3s ease;
+      z-index: 1;
+    }
+    .music-btn:hover {
+      background: #fdd835;
+      transform: scale(1.05);
+    }
+
+    /* Estilo de corazones */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 24px;
+      color: #FFD700;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 400 400">
+    <!-- Tallo -->
+    <line class="stem" x1="200" y1="200" x2="200" y2="400"/>
+    <!-- Hojas -->
+    <ellipse class="leaf" cx="170" cy="300" rx="25" ry="12" transform="rotate(-30,170,300)"/>
+    <ellipse class="leaf" cx="230" cy="330" rx="25" ry="12" transform="rotate(30,230,330)"/>
+
+    <!-- Girasol -->
+    <g transform="translate(200,150)">
+      <!-- Pétalos distribuidos en círculo -->
+      <g>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(0) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(22.5) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(45) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(67.5) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(90) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(112.5) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(135) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(157.5) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(180) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(202.5) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(225) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(247.5) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(270) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(292.5) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(315) translate(0,-70)"/>
+        <ellipse class="petal" rx="20" ry="50" transform="rotate(337.5) translate(0,-70)"/>
+      </g>
+      <!-- Centro -->
+      <circle class="core" r="40"/>
+    </g>
+  </svg>
+
+  <div class="message">🌻 Este girasol amarillo es para ti 💛</div>
+
+  <!-- Botón para la música -->
+  <button class="music-btn" onclick="playMusic()">🌻 Escucha esta canción con mi girasol 🌻</button>
+
+  <!-- Audio -->
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio en HTML5.
+  </audio>
+
+  <script>
+    let heartsInterval; // para evitar duplicados si se da click varias veces
+
+    function playMusic() {
+      const music = document.getElementById('bg-music');
+      music.play();
+
+      // Si ya se están generando corazones, no volver a iniciar
+      if (!heartsInterval) {
+        heartsInterval = setInterval(createHeart, 500);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💛"; // Corazón amarillo
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s"; // velocidad
+      document.body.appendChild(heart);
+
+      // Eliminar corazón después de animación
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
